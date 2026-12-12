@@ -1,41 +1,48 @@
-НАУЧНА БИБЛИОТЕКА v0.12 — FULL OFFLINE
+# NETUM Book Scanner Pro v3.1 (Единен финален пакет / Unified Final Release)
 
-Този архив е комплектованият пакет, ако е създаден успешно от BUILD_OFFLINE.bat. Разархивирайте, изключете интернет и стартирайте INSTALL.bat.
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-blue)
+![Python](https://img.shields.io/badge/Environment-Python%20.venv-green)
+![AI OCR](https://img.shields.io/badge/OCR-Gemini%20API-orange)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-2. На НОВИЯ компютър (Windows 10/11 x64), без интернет:
-   Прехвърлете само създадения FULL_OFFLINE.zip, например с USB.
-   Разархивирайте го напълно в записваема локална папка.
-   Стартирайте INSTALL.bat и потвърдете с y.
-   Не инсталирайте ръчно Python, Tesseract или библиотеки.
-   При нужда от Visual C++ Runtime Windows ще поиска администраторско разрешение.
-   При успех приложението се стартира и се създава пряк път на работния плот.
+**Български:** Настолно приложение за дигитализиране и сканиране на книги с документен скенер/камера NETUM, локално управление на настройките и интеграция с Gemini API. Всичко е обединено в една единна папка `NetumBookScanner_Pro` (можете спокойно да изтриете всички стари папки и архиви от предишните версии `v1.x`, `v2.x` и `v3.0`).
 
-3. При следващо стартиране използвайте прекия път или START.bat в %LOCALAPPDATA%\ScienceLibrary.
-   Данните са в %LOCALAPPDATA%\ScienceLibrary\app\library.sqlite3. Няма автоматично пренасяне на стара база.
-   Ако прехвърляте стара библиотека, затворете старата и новата програма, направете резервно копие на базата (и при необходимост WAL/SHM), копирайте базата на новото място. Пътищата към книгите трябва да са достъпни и на новия компютър. Не изтривайте оригиналите.
-   При преинсталиране не се презаписва library.sqlite3. Няма промяна в схемата от v0.11 и не се изисква преиндексиране само заради тази версия.
-   Не стартирайте инсталацията, докато програмата работи.
+**English:** Desktop application for book digitization and scanning using NETUM document cameras, featuring live preview optimization, local persistent configuration, and Gemini API integration. Packaged as a single standalone directory `NetumBookScanner_Pro` (superseding all legacy `v1.x`, `v2.x`, and `v3.0` folders and archives).
 
-Пакетът при успешно комплектоване включва:
-- Python 3.13.12 x64 (официален Windows installer, Tcl/Tk, SQLite FTS5, pip).
-- PyMuPDF 1.26.7, Pillow 12.3.0, openpyxl 3.1.5, et_xmlfile 2.0.0 (локални wheels).
-- Преносим Tesseract 5.5.3 от UB Mannheim, езикови данни bul, eng и osd от tessdata_fast.
-- Microsoft Visual C++ Redistributable x64 (локален резервен инсталатор при нужда).
-- SHA-256 манифест за проверка на целостта на пакета.
-- Автоматична локална проверка на Tkinter, FTS5/BM25, PDF, XLSX и реално OCR на синтетичен двуезичен текст.
+---
 
-Офлайн инсталацията няма код за изтегляне. pip се изпълнява с --no-index и --no-deps. За гаранция изключете мрежата преди инсталиране и използване; Windows самостоятелно може да извършва мрежови действия. Версията е предназначена за чист Windows x64. При вече съществуваща инсталация на същия Python са възможни конфликти с официалния инсталатор; не се деинсталира нищо автоматично. При грешка не се стартира непълна библиотека. Вижте install-log.txt.
+## Бърза инсталация на чисто / Clean Quick Installation
 
-Източници:
-https://www.python.org/downloads/release/python-31312/
-https://pypi.org/project/pymupdf/1.26.7/
-https://pypi.org/project/pillow/12.3.0/
-https://pypi.org/project/openpyxl/3.1.5/
-https://pypi.org/project/et-xmlfile/2.0.0/
-https://github.com/UB-Mannheim/tesseract/wiki
-https://github.com/tesseract-ocr/tessdata_fast
-https://www.7-zip.org/download.html
-https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
-Проверете лицензите преди публично разпространение, вкл. PyMuPDF (AGPL/търговски лиценз). Пакетът е за локалната изследователска работа; не се предоставя гаранция за съответствие при публично разпространение.
+1. **Разархивиране / Extract:** Разархивирайте архива `NetumBookScanner_Pro_v3.1_FINAL.zip` в локална папка (например `D:\NetumBookScanner_Pro`).
+2. **Създаване на пряк път / Desktop Shortcut:** Стартирайте еднократно **`Create_Desktop_Shortcut.bat`** — скриптът автоматично изчиства старите преки пътища от работния плот и оставя само един актуален пряк път: **`NETUM Book Scanner Pro`**.
+3. **Стартиране / Launch:** Стартирайте програмата от новия пряк път на работния плот или директно чрез **`Start_NetumBookScanner.bat`**:
+   * **Първо стартиране:** Автоматично създава изолирана Python среда (`.venv`) за около **30 секунди**; всяко следващо стартиране отнема **1–2 секунди**.
+   * **Настройки и API ключ:** Вашият Gemini API ключ и потребителските настройки се съхраняват локално в `%APPDATA%\NetumBookScanner` и се зареждат автоматично при старт.
 
-Проверено в Linux/Xvfb: 42 теста на библиотеката + runtime selfcheck (PDF/XLSX, FTS5/BM25, Tk и OCR BG/EN). Няма Windows среда за проверка на build.ps1/install.ps1, изтеглянията и изпълнимите файлове. Не е потвърдена успешна пълна Windows инсталация. Първото комплектоване и първата офлайн инсталация са практически тест.
+---
+
+## Режими на камерата / Camera Preview Modes
+
+Настройват се от меню **`Преглед:`** под **`Камера #`**:
+
+| № | Режим / Mode | Резолюция / Resolution | Характеристики / Behavior |
+| :- | :--- | :--- | :--- |
+| **1** | **8 MP директен** *(Direct 8 MP)* | `3264 x 2448` | Максимална острота на текста, без черни кадри. |
+| **2** | **Балансиран 5 MP** *(Balanced 5 MP)* | `2592 x 1944` | По-плавно опресняване по USB при прелистване, без смяна на резолюцията и без черни кадри. |
+| **3** | **Двурежимен** *(Dual-Mode)* | `1600 x 1200` $\rightarrow$ `8 MP` | Най-плавен преглед в реално време с автоматично превключване към 8 MP при заснемане и защита против черни кадри. |
+
+---
+
+## Системни пътища и файлове / Key Files & Paths
+
+* `Start_NetumBookScanner.bat` — основен стартов скрипт на приложението.
+* `Create_Desktop_Shortcut.bat` — почистване на стари преки пътища и създаване на актуален пряк път.
+* `.venv\` — автоматично генерирана локална виртуална среда.
+* `%APPDATA%\NetumBookScanner` — директория за конфигурационни файлове и Gemini API ключ.
+
+---
+
+## Автор и лиценз / Author & License
+
+* **Author:** Boris G. Minchev (`GTBM Labs`) | ORCID: `0009-0006-5773-6651`
+* **License:** MIT License
