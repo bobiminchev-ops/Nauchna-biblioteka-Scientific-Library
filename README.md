@@ -1,6 +1,8 @@
 # Научна библиотека v0.12 — Full Offline / Scientific Library
 
-**Изтегляне и подготовка на пакета:** Изтеглете последния архив от секция **[Releases (Latest)](https://github.com/bobiminchev-ops/Nauchna-biblioteka-Scientific-Library/releases/latest)** (или използвайте комплектования `FULL_OFFLINE.zip`, създаден чрез `BUILD_OFFLINE.bat`) и го прехвърлете на новия компютър (например чрез USB флаш памет).
+[![Download Latest](https://img.shields.io/badge/DOWNLOAD_LATEST-v0.12_OFFLINE-2ea44f?style=for-the-badge&logo=github&logoColor=white&labelColor=238636)](https://github.com/bobiminchev-ops/Nauchna-biblioteka-Scientific-Library/releases/latest)
+
+**Изтегляне и подготовка на пакета:** Изтеглете последния архив от секция или от зеления бутон: **[Releases (Latest)](https://github.com/bobiminchev-ops/Nauchna-biblioteka-Scientific-Library/releases/latest)** (или използвайте комплектования `FULL_OFFLINE.zip`, създаден чрез `BUILD_OFFLINE.bat`) и го прехвърлете на новия компютър (например чрез USB флаш памет).
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-blue)
 ![Mode](https://img.shields.io/badge/Mode-100%25%20Offline-brightgreen)
