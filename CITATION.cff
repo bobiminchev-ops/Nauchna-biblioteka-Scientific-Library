@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "Nauchna Biblioteka (Scientific Library): Offline Desktop Tool for Scientific Research and Full-Text Search"
-version: "0.12"
-date-released: "2026-12-12"
+title: "Nauchna-biblioteka-Scientific-Library"
+version: "X.Y.Z"
+date-released: 2026-12-12
+doi: 10.5281/zenodo.25128883
 license: MIT
 repository-code: "https://github.com/bobiminchev-ops/Nauchna-biblioteka-Scientific-Library"
 authors:
@@ -11,14 +12,9 @@ authors:
     given-names: "Boris G."
     orcid: "https://orcid.org/0009-0006-5773-6651"
     affiliation: "GTBM Labs"
-abstract: "An open-source, fully offline scientific library application built with Python and SQLite FTS5 for academic book cataloging, OCR indexing, full-text search, and bibliographic citation management."
+abstract: "Open-source scientific library management tool for organizing and working with academic literature and research resources."
 keywords:
   - "scientific library"
-  - "scientific research"
-  - "full-text search"
-  - "OCR"
-  - "bibliographic citations"
-  - "SQLite FTS5"
-  - "Python"
-  - "offline software"
+  - "academic research"
+  - "literature management"
   - "open-source software"
