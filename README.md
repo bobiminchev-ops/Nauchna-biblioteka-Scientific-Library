@@ -1,44 +1,46 @@
-# NETUM Book Scanner Pro v3.1 (Единен финален пакет / Unified Final Release)
+# Научна библиотека v0.12 — Full Offline / Scientific Library
 
-![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-blue)
-![Python](https://img.shields.io/badge/Environment-Python%20.venv-green)
-![AI OCR](https://img.shields.io/badge/OCR-Gemini%20API-orange)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-blue)
+![Mode](https://img.shields.io/badge/Mode-100%25%20Offline-brightgreen)
+![Database](https://img.shields.io/badge/Database-SQLite3-lightgrey)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-**Български:** Настолно приложение за дигитализиране и сканиране на книги с документен скенер/камера NETUM, локално управление на настройките и интеграция с Gemini API. Всичко е обединено в една единна папка `NetumBookScanner_Pro` (можете спокойно да изтриете всички стари папки и архиви от предишните версии `v1.x`, `v2.x` и `v3.0`).
+**Български:** Настолна научна библиотека за дигитално каталогизиране, OCR индексиране на книги и бързо пълнотекстово търсене по дума. Версия **v0.12 (Full Offline)** е предназначена за пълна офлайн инсталация на компютри без интернет достъп чрез предварително комплектован пакет (`BUILD_OFFLINE.bat`).
 
-**English:** Desktop application for book digitization and scanning using NETUM document cameras, featuring live preview optimization, local persistent configuration, and Gemini API integration. Packaged as a single standalone directory `NetumBookScanner_Pro` (superseding all legacy `v1.x`, `v2.x`, and `v3.0` folders and archives).
-
----
-
-## Бърза инсталация на чисто / Clean Quick Installation
-
-1. **Разархивиране / Extract:** Разархивирайте архива `NetumBookScanner_Pro_v3.1_FINAL.zip` в локална папка (например `D:\NetumBookScanner_Pro`).
-2. **Създаване на пряк път / Desktop Shortcut:** Стартирайте еднократно **`Create_Desktop_Shortcut.bat`** — скриптът автоматично изчиства старите преки пътища от работния плот и оставя само един актуален пряк път: **`NETUM Book Scanner Pro`**.
-3. **Стартиране / Launch:** Стартирайте програмата от новия пряк път на работния плот или директно чрез **`Start_NetumBookScanner.bat`**:
-   * **Първо стартиране:** Автоматично създава изолирана Python среда (`.venv`) за около **30 секунди**; всяко следващо стартиране отнема **1–2 секунди**.
-   * **Настройки и API ключ:** Вашият Gemini API ключ и потребителските настройки се съхраняват локално в `%APPDATA%\NetumBookScanner` и се зареждат автоматично при старт.
+**English:** Desktop scientific library system for book encoding, OCR indexing, and fast full-text word search. Version **v0.12 (Full Offline)** provides a self-contained offline installer package built via `BUILD_OFFLINE.bat` for air-gapped or offline Windows 10/11 x64 workstations.
 
 ---
 
-## Режими на камерата / Camera Preview Modes
+## Офлайн инсталация на нов компютър / Offline Installation (Windows 10/11 x64)
 
-Настройват се от меню **`Преглед:`** под **`Камера #`**:
-
-| № | Режим / Mode | Резолюция / Resolution | Характеристики / Behavior |
-| :- | :--- | :--- | :--- |
-| **1** | **8 MP директен** *(Direct 8 MP)* | `3264 x 2448` | Максимална острота на текста, без черни кадри. |
-| **2** | **Балансиран 5 MP** *(Balanced 5 MP)* | `2592 x 1944` | По-плавно опресняване по USB при прелистване, без смяна на резолюцията и без черни кадри. |
-| **3** | **Двурежимен** *(Dual-Mode)* | `1600 x 1200` $\rightarrow$ `8 MP` | Най-плавен преглед в реално време с автоматично превключване към 8 MP при заснемане и защита против черни кадри. |
+1. **Подготовка на пакета:** Използвайте комплектования архив `FULL_OFFLINE.zip` (създаден успешно чрез `BUILD_OFFLINE.bat`) и го прехвърлете на новия компютър (например чрез USB флаш памет).
+2. **Разархивиране:** Разархивирайте архива напълно в записваема локална директория.
+3. **Инсталиране без интернет:** Изключете интернет връзката и стартирайте **`INSTALL.bat`**, след което потвърдете с **`y`**.
+   > **Важно:** Не инсталирайте ръчно Python, Tesseract или допълнителни библиотеки — всички зависимости са включени в офлайн пакета. Единствено при липса на *Visual C++ Runtime* Windows ще поиска администраторско разрешение.
+4. **Завършване:** При успешна инсталация приложението се стартира автоматично и създава пряк път на работния плот.
 
 ---
 
-## Системни пътища и файлове / Key Files & Paths
+## Ежедневна работа и пренос на базата данни / Daily Launch & Database Migration
 
-* `Start_NetumBookScanner.bat` — основен стартов скрипт на приложението.
-* `Create_Desktop_Shortcut.bat` — почистване на стари преки пътища и създаване на актуален пряк път.
-* `.venv\` — автоматично генерирана локална виртуална среда.
-* `%APPDATA%\NetumBookScanner` — директория за конфигурационни файлове и Gemini API ключ.
+* **Стартиране:** Използвайте създадения пряк път на работния плот или стартирайте директно **`START.bat`** в директория `%LOCALAPPDATA%\ScienceLibrary`.
+* **Местоположение на базата данни:** `%LOCALAPPDATA%\ScienceLibrary\app\library.sqlite3`.
+* **Прехвърляне от стара инсталация:** Програмата не извършва автоматично пренасяне на стара база данни. За ръчна миграция:
+  1. Затворете напълно и старата, и новата програма.
+  2. Направете резервно копие на файла `library.sqlite3` (заедно с придружаващите `-wal` и `-shm` файлове, ако са налични).
+  3. Копирайте базата в `%LOCALAPPDATA%\ScienceLibrary\app\`.
+  4. Уверете се, че файловите пътища към самите книги са достъпни и на новия компютър. **Не изтривайте оригиналните файлове на книгите.** При преинсталиране на приложението съществуващата потребителска база не се презаписва.
+
+---
+
+## Системни пътища и скриптове / Architecture & Paths
+
+| Компонент / Component | Път или файл / Path or File | Описание / Description |
+| :--- | :--- | :--- |
+| **Offline Builder** | `BUILD_OFFLINE.bat` | Генерира самостоятелния инсталационен пакет `FULL_OFFLINE.zip`. |
+| **Offline Installer** | `INSTALL.bat` | Инсталира Python, Tesseract и всички зависимости изцяло офлайн. |
+| **Application Launcher** | `%LOCALAPPDATA%\ScienceLibrary\START.bat` | Стартира инсталираната научна библиотека. |
+| **SQLite Database** | `%LOCALAPPDATA%\ScienceLibrary\app\library.sqlite3` | Съхранява каталога, индексирания текст и метаданните. |
 
 ---
 
